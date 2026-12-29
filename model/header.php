@@ -99,7 +99,7 @@
                     </ul>
                     <!-- search area -->
                     <ul class="nav navbar-nav navbar-right">
-                        <form role="search" action="../model/Index.php" method="GET">
+                        <form role="search" action="../model/search.php" method="GET">
                             <div class="input-group header-search">
                                 <!-- form search -->
                                 <input type="text" maxlength="50" name="q" id="searchs" class="form-control"

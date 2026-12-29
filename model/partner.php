@@ -12,7 +12,15 @@
                     <div class="col-md-2 col-sm-4">
                         <div class="thumbnail">
                             <div class="banner">
-                                <img src="../<?php echo htmlspecialchars(ltrim($kq['image'], '/'), ENT_QUOTES, 'UTF-8'); ?>" alt="Generic placeholder thumbnail" width="100%" height="100">
+                                <?php
+                                    $partnerImage = ltrim((string) $kq['image'], '/\\');
+                                    $partnerFile = dirname(__DIR__) . DIRECTORY_SEPARATOR
+                                        . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $partnerImage);
+                                    $partnerUrl = ($partnerImage !== '' && file_exists($partnerFile))
+                                        ? '../' . $partnerImage
+                                        : '../images/background.jpg';
+                                ?>
+                                <img src="<?php echo htmlspecialchars($partnerUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="Đối tác" width="100%" height="100">
                             </div>
                         </div>
                     </div>

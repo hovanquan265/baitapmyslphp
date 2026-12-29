@@ -13,7 +13,15 @@
             <div class="col-md-3 col-sm-4">
                 <div class="thumbnail">
                     <div class="banner">
-                        <img src="../<?php echo htmlspecialchars(ltrim($kq['image'], '/'), ENT_QUOTES, 'UTF-8'); ?>" alt="Generic placeholder thumbnail" width="100%"
+                        <?php
+                            $bannerImage = ltrim((string) $kq['image'], '/\\');
+                            $bannerFile = dirname(__DIR__) . DIRECTORY_SEPARATOR
+                                . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $bannerImage);
+                            $bannerUrl = ($bannerImage !== '' && file_exists($bannerFile))
+                                ? '../' . $bannerImage
+                                : '../images/background.jpg';
+                        ?>
+                        <img src="<?php echo htmlspecialchars($bannerUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="Banner" width="100%"
                             height="160">
                     </div>
                 </div>
